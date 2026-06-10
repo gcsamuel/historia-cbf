@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modo Carreira CBF 2026-2030</title>
+  <style>
+    :root {
+      --green: #009739;
+      --green-dark: #043d1f;
+      --yellow: #ffdf00;
+      --blue: #002776;
+      --blue-2: #00184d;
+      --white: #f7fbff;
+      --card: rgba(255,255,255,.94);
+      --text: #102017;
+      --muted: #65717a;
+      --red: #c1121f;
+      --shadow: 0 18px 45px rgba(0,0,0,.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,223,0,.28), transparent 28%),
+        linear-gradient(135deg, rgba(0,39,118,.96), rgba(0,151,57,.95)),
+        repeating-linear-gradient(90deg, #0b7a34 0 80px, #0d8a3b 80px 160px);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0,24,77,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      color: white;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: .9rem;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .nav-links a:hover { background: var(--yellow); color: var(--blue); }
+
+    header {
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 42px 18px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 30px solid rgba(255, 223, 0, .18);
+      transform: rotate(45deg);
+      border-radius: 34px;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: rotate(45deg) scale(1); }
+      50% { transform: rotate(45deg) scale(1.07); }
+    }
+
+    .hero { position: relative; max-width: 1050px; z-index: 2; }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 5.8rem);
+      line-height: .94;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 8px 25px rgba(0,0,0,.38);
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+      max-width: 880px;
+      margin: 0 auto 28px;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 22px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      transition: .2s;
+      display: inline-block;
+      font-size: 1rem;
+    }
+
+    .btn-primary { background: var(--yellow); color: var(--blue); }
+    .btn-secondary { background: white; color: var(--green-dark); }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 34px 18px 70px;
+    }
+
+    section { margin-bottom: 42px; }
+
+    .section-title {
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 14px rgba(0,0,0,.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.6);
+    }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .card h3 {
+      color: var(--blue);
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    .card p, .card li {
+      line-height: 1.58;
+      font-size: 1rem;
+    }
+
+    ul { padding-left: 19px; }
+
+    .stat {
+      text-align: center;
+      background: linear-gradient(135deg, #fff, #eaf4ff);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 2.1rem;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .timeline { display: grid; gap: 16px; }
+
+    .event {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px;
+      background: white;
+      border-left: 8px solid var(--yellow);
+      border-radius: 18px;
+    }
+
+    .date { font-weight: 900; color: var(--green); font-size: 1.05rem; }
+
+    .calendar-wrap { overflow-x: auto; border-radius: 18px; }
+
+    .calendar {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      background: white;
+    }
+
+    .calendar th {
+      background: var(--blue);
+      color: white;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .calendar td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #e7e7e7;
+    }
+
+    .calendar tr:hover td { background: #f2f7ff; }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .friendly { background: #dff7e8; color: #07622a; }
+    .qualifier { background: #ffe3e3; color: #9b111e; }
+    .cup { background: #fff2b8; color: #876400; }
+    .danger { background: #ffd6d6; color: #a00012; }
+
+    .players {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .player {
+      background: linear-gradient(135deg, #ffffff, #eaf4ff);
+      border-radius: 16px;
+      padding: 16px;
+      border-bottom: 5px solid var(--yellow);
+      min-height: 112px;
+    }
+
+    .player strong { display: block; color: var(--blue); margin-bottom: 6px; }
+
+    label { font-weight: 900; color: var(--blue); }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 13px;
+      border-radius: 13px;
+      border: 2px solid #d5dce4;
+      margin: 8px 0 14px;
+      font-size: 1rem;
+      background: white;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .mini-btn {
+      background: var(--blue);
+      color: white;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      font-weight: 900;
+      margin: 4px 4px 4px 0;
+    }
+
+    .mini-btn.yellow { background: var(--yellow); color: var(--blue); }
+    .mini-btn.red { background: var(--red); color: white; }
+
+    .result-box {
+      margin-top: 16px;
+      background: white;
+      padding: 16px;
+      border-radius: 16px;
+      display: none;
+      line-height: 1.65;
+      border-left: 7px solid var(--yellow);
+    }
+
+    .squad-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .squad-item {
+      background: #f3f7fb;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: .95rem;
+      border: 1px solid #e4edf7;
+    }
+
+    .news {
+      display: grid;
+      gap: 12px;
+    }
+
+    .news-item {
+      background: white;
+      padding: 14px;
+      border-radius: 16px;
+      border-left: 7px solid var(--green);
+    }
+
+    .news-item b { color: var(--blue); }
+
+    .ranking {
+      display: grid;
+      gap: 9px;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 40px 1fr 70px;
+      align-items: center;
+      gap: 10px;
+      background: #f7fbff;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .rank-row.me {
+      background: #fff4bd;
+      border: 2px solid var(--yellow);
+      font-weight: 900;
+    }
+
+    .save-note {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 10px;
+    }
+
+    footer {
+      color: white;
+      text-align: center;
+      padding: 25px;
+      background: rgba(0,0,0,.28);
+    }
+
+    @media (max-width: 900px) {
+      .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .players { grid-template-columns: 1fr 1fr; }
+      .squad-list { grid-template-columns: 1fr 1fr; }
+      .event { grid-template-columns: 1fr; }
+      .nav-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 540px) {
+      .players, .squad-list { grid-template-columns: 1fr; }
+      .nav-links { justify-content: flex-start; }
+      header { min-height: 78vh; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">🇧🇷 CBF Carreira 2026-2030</div>
+    <div class="nav-links">
+      <a href="#historia">História</a>
+      <a href="#regras">Regras</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#convocacao">Convocação</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#salvar">Salvar</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero">
+    <span class="badge">MODO CARREIRA • SELEÇÃO BRASILEIRA</span>
+    <h1>Brasil em Reconstrução</h1>
+    <p class="subtitle">
+      Depois do fracasso na Copa de 2026, João Pedro vence a eleição da CBF com 87% dos votos,
+      assume a Seleção interinamente e precisa reconstruir o futebol brasileiro até a Copa de 2030.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#simulador">Começar carreira</a>
+      <a class="btn btn-secondary" href="#calendario">Ver temporada</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2 class="section-title">Painel da CBF</h2>
+    <div class="grid">
+      <div class="card stat span-3"><b>87%</b>votos para João Pedro</div>
+      <div class="card stat span-3"><b>2030</b>objetivo final</div>
+      <div class="card stat span-3"><b>0-3</b>lesões por Data FIFA</div>
+      <div class="card stat span-3"><b>5</b>destaques por mês</div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <h2 class="section-title">História da carreira</h2>
+    <div class="grid">
+      <div class="card span-4">
+        <h3>João Pedro</h3>
+        <p>Garoto eleito presidente da CBF prometendo reformar o futebol brasileiro. Com a falta de técnicos disponíveis, assume também como treinador interino.</p>
+      </div>
+      <div class="card span-4">
+        <h3>Samuel Senna</h3>
+        <p>Coordenador geral da Seleção Brasileira. Enquanto João Pedro comanda no campo, Samuel cuida da presidência e da organização da CBF.</p>
+      </div>
+      <div class="card span-4">
+        <h3>Missão</h3>
+        <p>Reconstruir a Seleção, revelar novos jogadores, organizar amistosos, vencer as Eliminatórias, disputar a Copa América e chegar forte em 2030.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Linha do tempo</h2>
+    <div class="card timeline">
+      <div class="event"><div class="date">20 JUL 2026</div><p>Samir Xaud renuncia após o fracasso na Copa. A CBF marca nova eleição.</p></div>
+      <div class="event"><div class="date">01 AGO 2026</div><p>João Pedro vence com 87% dos votos contra Ednaldo Rodrigues.</p></div>
+      <div class="event"><div class="date">22 AGO 2026</div><p>Carlo Ancelotti aceita proposta do Manchester City e deixa a Seleção sem técnico.</p></div>
+      <div class="event"><div class="date">23 AGO 2026</div><p>Vasco anuncia Felipe Luís. Flamengo anuncia Jorge Jesus. Pep vira a última opção.</p></div>
+      <div class="event"><div class="date">25 AGO 2026</div><p>Pep Guardiola assina com a Inglaterra. João Pedro assume como técnico interino do Brasil.</p></div>
+    </div>
+  </section>
+
+  <section id="regras">
+    <h2 class="section-title">Regras do modo carreira</h2>
+    <div class="grid">
+      <div class="card span-6">
+        <h3>Regras obrigatórias</h3>
+        <ul>
+          <li>Em todo mês de Data FIFA, sorteie de 0 a 3 jogadores lesionados.</li>
+          <li>As lesões podem acontecer antes ou depois da convocação.</li>
+          <li>Todo mês surgem 5 brasileiros em grande fase.</li>
+          <li>Você deve marcar amistosos nas Datas FIFA livres.</li>
+          <li>Nas Eliminatórias, escolha a cidade e o estádio dos jogos do Brasil.</li>
+        </ul>
+      </div>
+      <div class="card span-6">
+        <h3>Eliminatórias</h3>
+        <p>
+          Formato de liga, todos contra todos, ida e volta. Argentina, Uruguai e Paraguai não jogam
+          porque serão sedes da Copa. O Brasil precisa montar elenco, rodar jogadores e não perder pontos fáceis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calendario">
+    <h2 class="section-title">Calendário oficial da carreira</h2>
+    <div class="card calendar-wrap">
+      <table class="calendar">
+        <thead><tr><th>Data FIFA</th><th>Tipo</th><th>Detalhes</th><th>Decisão do presidente</th></tr></thead>
+        <tbody>
+          <tr><td>Setembro/2026</td><td><span class="pill friendly">Amistosos</span></td><td>Estreia de João Pedro</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Outubro/2026</td><td><span class="pill friendly">Amistosos</span></td><td>Testes de elenco</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Novembro/2026</td><td><span class="pill friendly">Amistosos</span></td><td>Fechamento do ano</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Março/2027</td><td><span class="pill friendly">Amistosos</span></td><td>Novo ciclo</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Junho/2027</td><td><span class="pill friendly">Amistosos</span></td><td>Observação de jovens</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Setembro/2027</td><td><span class="pill friendly">Amistosos</span></td><td>Pré-Eliminatórias</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Outubro/2027</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Bolívia e Colômbia</td><td>Escolher estádios</td></tr>
+          <tr><td>Novembro/2027</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Equador e Peru</td><td>Escolher estádios</td></tr>
+          <tr><td>Março/2028</td><td><span class="pill friendly">Amistosos</span></td><td>Sorteio da Copa América</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Junho-Julho/2028</td><td><span class="pill cup">Copa América</span></td><td>Amistosos + torneio</td><td>Definir lista final</td></tr>
+          <tr><td>Setembro/2028</td><td><span class="pill friendly">Amistosos</span></td><td>Pós-Copa América</td><td>Marcar 2 jogos</td></tr>
+          <tr><td>Outubro/2028</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Venezuela e Chile</td><td>Escolher estádios</td></tr>
+          <tr><td>Novembro/2028</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Bolívia</td><td>Escolher estádio</td></tr>
+          <tr><td>Março/2029</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Colômbia</td><td>Escolher estádio</td></tr>
+          <tr><td>Junho/2029</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Equador e Peru</td><td>Escolher estádios</td></tr>
+          <tr><td>Setembro/2029</td><td><span class="pill qualifier">Eliminatórias</span></td><td>Venezuela e Chile</td><td>Escolher estádios</td></tr>
+          <tr><td>Outubro/2029</td><td><span class="pill friendly">Pré-Copa</span></td><td>Amistosos pré-Copa</td><td>Marcar 2 jogos fortes</td></tr>
+          <tr><td>Novembro/2029</td><td><span class="pill friendly">Pré-Copa</span></td><td>Amistosos pré-Copa</td><td>Marcar 2 jogos fortes</td></tr>
+          <tr><td>Março/2030</td><td><span class="pill friendly">Pré-Copa</span></td><td>Sorteio da Copa do Mundo</td><td>Ajustar planejamento</td></tr>
+          <tr><td>Junho-Julho/2030</td><td><span class="pill cup">Copa do Mundo</span></td><td>Amistosos + Copa</td><td>Lista final</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="convocacao">
+    <h2 class="section-title">Montador de convocação</h2>
+    <div class="grid">
+      <div class="card span-7">
+        <h3>Gerar convocação base</h3>
+        <p>Escolha um estilo de seleção. Depois você pode copiar e alterar os nomes.</p>
+        <label>Estilo da convocação</label>
+        <select id="estilo">
+          <option value="equilibrada">Equilibrada</option>
+          <option value="jovem">Jovens promessas</option>
+          <option value="experiente">Experiente</option>
+          <option value="ofensiva">Muito ofensiva</option>
+        </select>
+        <button class="mini-btn" onclick="gerarConvocacao()">Gerar convocação</button>
+        <button class="mini-btn red" onclick="sortearLesoes()">Sortear lesões</button>
+        <div id="convocacaoResultado" class="result-box"></div>
+      </div>
+
+      <div class="card span-5">
+        <h3>Ranking da Seleção</h3>
+        <div class="ranking">
+          <div class="rank-row"><span>1º</span><span>França</span><span>1980 pts</span></div>
+          <div class="rank-row"><span>2º</span><span>Espanha</span><span>1944 pts</span></div>
+          <div class="rank-row me"><span>3º</span><span>Brasil</span><span id="pontosBrasil">1910 pts</span></div>
+          <div class="rank-row"><span>4º</span><span>Inglaterra</span><span>1902 pts</span></div>
+          <div class="rank-row"><span>5º</span><span>Portugal</span><span>1875 pts</span></div>
+        </div>
+        <p class="save-note">O ranking muda quando você simula resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Observatório da Seleção</h2>
+    <div class="card">
+      <h3>5 jogadores em alta no mês</h3>
+      <p>Use este botão todo mês para aparecerem jogadores que estão pedindo passagem.</p>
+      <button class="mini-btn yellow" onclick="gerarDestaques()">Gerar 5 destaques</button>
+      <div id="destaques" class="players" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <h2 class="section-title">Simulador de Data FIFA</h2>
+    <div class="grid">
+      <div class="card span-6">
+        <h3>Marcar amistosos</h3>
+        <label>Data FIFA</label>
+        <select id="dataFifa">
+          <option>Setembro/2026</option>
+          <option>Outubro/2026</option>
+          <option>Novembro/2026</option>
+          <option>Março/2027</option>
+          <option>Junho/2027</option>
+          <option>Setembro/2027</option>
+          <option>Março/2028</option>
+          <option>Setembro/2028</option>
+          <option>Outubro/2029</option>
+          <option>Novembro/2029</option>
+          <option>Março/2030</option>
+        </select>
+
+        <label>Amistoso 1</label>
+        <select id="jogo1">
+          <option>Brasil x Japão</option><option>Brasil x México</option><option>Brasil x Alemanha</option>
+          <option>Brasil x Espanha</option><option>Brasil x Costa Rica</option><option>Brasil x Estados Unidos</option>
+          <option>Brasil x França</option><option>Brasil x Portugal</option><option>Brasil x Marrocos</option>
+        </select>
+
+        <label>Estádio 1</label>
+        <input id="estadio1" placeholder="Ex: Maracanã" />
+
+        <label>Amistoso 2</label>
+        <select id="jogo2">
+          <option>Brasil x México</option><option>Brasil x França</option><option>Brasil x Portugal</option>
+          <option>Brasil x Dinamarca</option><option>Brasil x Jamaica</option><option>Brasil x Panamá</option>
+          <option>Brasil x Itália</option><option>Brasil x Holanda</option><option>Brasil x Senegal</option>
+        </select>
+
+        <label>Estádio 2</label>
+        <input id="estadio2" placeholder="Ex: Arena Fonte Nova" />
+
+        <label>Neymar será convocado?</label>
+        <select id="neymar"><option>Sim</option><option>Não</option></select>
+
+        <button class="mini-btn" onclick="salvarDecisao()">Salvar decisão</button>
+        <button class="mini-btn yellow" onclick="simularJogos()">Simular resultados</button>
+        <div id="resultado" class="result-box"></div>
+      </div>
+
+      <div class="card span-6">
+        <h3>Notícias da imprensa</h3>
+        <button class="mini-btn" onclick="gerarNoticia()">Gerar notícia</button>
+        <div id="noticias" class="news" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="salvar">
+    <h2 class="section-title">Salvar sua carreira</h2>
+    <div class="grid">
+      <div class="card span-6">
+        <h3>Anotações da temporada</h3>
+        <textarea id="anotacoes" placeholder="Escreva aqui as decisões, resultados e acontecimentos da carreira..."></textarea>
+        <button class="mini-btn" onclick="salvarAnotacoes()">Salvar no navegador</button>
+        <button class="mini-btn yellow" onclick="carregarAnotacoes()">Carregar</button>
+        <button class="mini-btn red" onclick="limparAnotacoes()">Limpar</button>
+        <p class="save-note">Salva neste computador pelo navegador. Para mandar para amigo, use o arquivo HTML ou publique online.</p>
+      </div>
+
+      <div class="card span-6">
+        <h3>Exportar resumo</h3>
+        <p>Clique para gerar um resumo copiável da carreira.</p>
+        <button class="mini-btn" onclick="exportarResumo()">Gerar resumo</button>
+        <textarea id="resumoExportado" placeholder="O resumo aparecerá aqui."></textarea>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  🇧🇷 Modo Carreira CBF 2026-2030 • Brasil em Reconstrução
+</footer>
+
+<script>
+  const jogadoresBase = {
+    equilibrada: [
+      "Alisson", "Ederson", "Bento",
+      "Danilo", "Vanderson", "Marquinhos", "Gabriel Magalhães", "Éder Militão", "Murillo", "Guilherme Arana", "Wendell",
+      "Bruno Guimarães", "Casemiro", "Andrey Santos", "João Gomes", "Lucas Paquetá", "Douglas Luiz",
+      "Vinícius Júnior", "Rodrygo", "Raphinha", "Martinelli", "Endrick", "Matheus Cunha", "Neymar"
+    ],
+    jovem: [
+      "Bento", "Lucas Perri", "Mycael",
+      "Vanderson", "Yan Couto", "Beraldo", "Murillo", "Vitor Reis", "Wesley", "Guilherme Arana", "Abner",
+      "Andrey Santos", "João Gomes", "Danilo", "Pablo Maia", "Matheus França", "Estevão",
+      "Endrick", "Vitor Roque", "Rayan", "Savinho", "Rodrygo", "Martinelli", "Luiz Henrique"
+    ],
+    experiente: [
+      "Alisson", "Ederson", "Bento",
+      "Danilo", "Emerson Royal", "Marquinhos", "Gabriel Magalhães", "Éder Militão", "Bremer", "Alex Sandro", "Wendell",
+      "Casemiro", "Bruno Guimarães", "Lucas Paquetá", "Douglas Luiz", "Joelinton", "Andreas Pereira",
+      "Neymar", "Vinícius Júnior", "Rodrygo", "Raphinha", "Richarlison", "Gabriel Jesus", "Martinelli"
+    ],
+    ofensiva: [
+      "Alisson", "Ederson", "Bento",
+      "Vanderson", "Yan Couto", "Marquinhos", "Gabriel Magalhães", "Murillo", "Guilherme Arana", "Caio Henrique", "Wendell",
+      "Bruno Guimarães", "Andrey Santos", "Lucas Paquetá", "Gerson", "Douglas Luiz", "Estevão",
+      "Vinícius Júnior", "Rodrygo", "Raphinha", "Neymar", "Endrick", "Matheus Cunha", "Savinho"
+    ]
+  };
+
+  const poolDestaques = [
+    ["Igor Thiago", "Brentford", "Centroavante fazendo gols importantes."],
+    ["Andrey Santos", "Chelsea", "Volante moderno, forte na marcação e chegada."],
+    ["Estevão", "Chelsea", "Ponta jovem com drible e personalidade."],
+    ["Rayan", "Vasco/Bournemouth", "Atacante promissor em grande fase na simulação."],
+    ["Kaio Jorge", "Cruzeiro/Juventus", "Atacante recuperando espaço."],
+    ["João Gomes", "Wolverhampton", "Intensidade e marcação forte."],
+    ["Murillo", "Nottingham Forest", "Zagueiro canhoto muito seguro."],
+    ["Savinho", "Manchester City", "Velocidade e criatividade pela ponta."],
+    ["Luiz Henrique", "Botafogo/Europa", "Ponta físico e decisivo."],
+    ["Pablo Maia", "São Paulo", "Volante jovem e regular."],
+    ["Marcos Leonardo", "Al-Hilal/Europa", "Centroavante oportunista."],
+    ["Vitor Roque", "Palmeiras/Europa", "Atacante agressivo e veloz."],
+    ["Beraldo", "PSG", "Zagueiro técnico para saída de bola."],
+    ["Yan Couto", "Borussia Dortmund", "Lateral ofensivo."],
+    ["Bento", "Al-Nassr", "Goleiro com reflexos e bom jogo com os pés."]
+  ];
+
+  const manchetes = [
+    "Torcida se divide após decisão ousada de João Pedro.",
+    "Samuel Senna tenta acalmar bastidores da CBF.",
+    "Imprensa europeia chama projeto brasileiro de arriscado.",
+    "Jovens ganham força e pressionam medalhões na Seleção.",
+    "CBF promete revolução nas categorias de base.",
+    "João Pedro afirma: 'O Brasil voltará a ser respeitado'.",
+    "Clubes brasileiros cobram mais diálogo com a CBF.",
+    "Data FIFA vira teste decisivo para o novo projeto."
+  ];
+
+  let convocacaoAtual = jogadoresBase.equilibrada.slice();
+  let ultimosResultados = [];
+  let pontosBrasil = 1910;
+
+  function embaralhar(lista) {
+    return lista.map(v => [Math.random(), v]).sort((a,b) => a[0]-b[0]).map(v => v[1]);
+  }
+
+  function gerarConvocacao() {
+    const estilo = document.getElementById("estilo").value;
+    convocacaoAtual = jogadoresBase[estilo].slice();
+    const box = document.getElementById("convocacaoResultado");
+    box.style.display = "block";
+    box.innerHTML = "<strong>Convocação gerada:</strong><div class='squad-list'>" +
+      convocacaoAtual.map(j => `<div class="squad-item">${j}</div>`).join("") +
+      "</div>";
+  }
+
+  function sortearLesoes() {
+    if (!convocacaoAtual.length) gerarConvocacao();
+    const qtd = Math.floor(Math.random() * 4);
+    const lesionados = embaralhar(convocacaoAtual).slice(0, qtd);
+    const box = document.getElementById("convocacaoResultado");
+    box.style.display = "block";
+
+    if (qtd === 0) {
+      box.innerHTML += "<br><br><span class='pill friendly'>Sorteio de lesões</span><br>Nenhum jogador foi cortado nesta Data FIFA.";
+      return;
+    }
+
+    convocacaoAtual = convocacaoAtual.filter(j => !lesionados.includes(j));
+    box.innerHTML += "<br><br><span class='pill danger'>Cortes por lesão</span><br>" +
+      lesionados.map(j => `• ${j}`).join("<br>") +
+      "<br><br><strong>Lista atualizada:</strong><div class='squad-list'>" +
+      convocacaoAtual.map(j => `<div class="squad-item">${j}</div>`).join("") +
+      "</div>";
+  }
+
+  function gerarDestaques() {
+    const escolhidos = embaralhar(poolDestaques).slice(0, 5);
+    const div = document.getElementById("destaques");
+    div.innerHTML = escolhidos.map(p => `
+      <div class="player">
+        <strong>${p[0]}</strong>
+        <small>${p[1]}</small><br>
+        ${p[2]}
+      </div>
+    `).join("");
+  }
+
+  function salvarDecisao() {
+    const data = document.getElementById("dataFifa").value;
+    const jogo1 = document.getElementById("jogo1").value;
+    const jogo2 = document.getElementById("jogo2").value;
+    const estadio1 = document.getElementById("estadio1").value || "estádio não definido";
+    const estadio2 = document.getElementById("estadio2").value || "estádio não definido";
+    const neymar = document.getElementById("neymar").value;
+
+    const resultado = document.getElementById("resultado");
+    resultado.style.display = "block";
+    resultado.innerHTML = `
+      <strong>Decisão registrada para ${data}!</strong><br><br>
+      1º jogo: ${jogo1}, no ${estadio1}.<br>
+      2º jogo: ${jogo2}, no ${estadio2}.<br>
+      Neymar convocado: ${neymar}.<br>
+      Status: aguardando convocação, lesões e resultados.
+    `;
+  }
+
+  function placarAleatorio(forca) {
+    let br = Math.floor(Math.random() * 4);
+    let rival = Math.floor(Math.random() * forca);
+    return [br, rival];
+  }
+
+  function dificuldade(jogo) {
+    if (jogo.includes("França") || jogo.includes("Alemanha") || jogo.includes("Espanha") || jogo.includes("Portugal") || jogo.includes("Itália") || jogo.includes("Holanda")) return 4;
+    if (jogo.includes("México") || jogo.includes("Estados Unidos") || jogo.includes("Japão") || jogo.includes("Dinamarca") || jogo.includes("Marrocos") || jogo.includes("Senegal")) return 3;
+    return 2;
+  }
+
+  function simularJogos() {
+    const data = document.getElementById("dataFifa").value;
+    const jogos = [document.getElementById("jogo1").value, document.getElementById("jogo2").value];
+    let texto = `<strong>Resultados simulados - ${data}</strong><br><br>`;
+    jogos.forEach(jogo => {
+      const [br, rival] = placarAleatorio(dificuldade(jogo));
+      let status = "empate";
+      if (br > rival) { status = "vitória"; pontosBrasil += 8; }
+      else if (br < rival) { status = "derrota"; pontosBrasil -= 9; }
+      else { pontosBrasil += 2; }
+      const rivalNome = jogo.replace("Brasil x ", "");
+      texto += `${jogo}: Brasil ${br} x ${rival} ${rivalNome} — ${status}.<br>`;
+      ultimosResultados.push(`${data}: ${jogo} terminou ${br} x ${rival}`);
+    });
+    document.getElementById("resultado").style.display = "block";
+    document.getElementById("resultado").innerHTML = texto;
+    document.getElementById("pontosBrasil").innerText = pontosBrasil + " pts";
+  }
+
+  function gerarNoticia() {
+    const noticias = document.getElementById("noticias");
+    const n = manchetes[Math.floor(Math.random() * manchetes.length)];
+    const humor = ["otimismo", "desconfiança", "pressão", "euforia", "crítica forte"][Math.floor(Math.random() * 5)];
+    const item = document.createElement("div");
+    item.className = "news-item";
+    item.innerHTML = `<b>GE Brasil:</b> ${n}<br><small>Clima da torcida: ${humor}.</small>`;
+    noticias.prepend(item);
+  }
+
+  function salvarAnotacoes() {
+    localStorage.setItem("cbf-carreira-anotacoes", document.getElementById("anotacoes").value);
+    alert("Anotações salvas neste navegador!");
+  }
+
+  function carregarAnotacoes() {
+    document.getElementById("anotacoes").value = localStorage.getItem("cbf-carreira-anotacoes") || "";
+  }
+
+  function limparAnotacoes() {
+    localStorage.removeItem("cbf-carreira-anotacoes");
+    document.getElementById("anotacoes").value = "";
+  }
+
+  function exportarResumo() {
+    const data = document.getElementById("dataFifa").value;
+    const resumo = [
+      "MODO CARREIRA CBF 2026-2030",
+      "Presidente: João Pedro",
+      "Coordenador geral: Samuel Senna",
+      "Data FIFA atual: " + data,
+      "Pontos do Brasil no ranking: " + pontosBrasil,
+      "",
+      "Últimos resultados:",
+      ultimosResultados.length ? ultimosResultados.join("\n") : "Nenhum resultado simulado ainda.",
+      "",
+      "Anotações:",
+      document.getElementById("anotacoes").value || "Sem anotações."
+    ].join("\n");
+    document.getElementById("resumoExportado").value = resumo;
+  }
+
+  gerarDestaques();
+  gerarConvocacao();
+</script>
+
+</body>
+</html>
